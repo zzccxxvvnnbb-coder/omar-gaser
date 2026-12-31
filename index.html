@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMAR GASER | كاميرات المراقبة وأنظمة الحماية</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --danger: #ef4444;
+      --success: #10b981;
+      --border: #24324d;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .hidden { display: none !important; }
+
+    /* الشريط العلوي */
+    header {
+      background: rgba(19, 28, 49, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.5px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #07101d; font-weight: 700; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); border-color: var(--danger); color: #fca5a5; }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); border-color: var(--success); color: #052e16; font-weight: 700; }
+
+    .badge {
+      background: var(--accent);
+      color: #07101d;
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+
+    /* الحاوية */
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 24px 20px;
+    }
+
+    /* البنر الرئيسي */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 48px 32px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text { max-width: 640px; }
+    .hero-text h1 { font-size: 2.1rem; margin-bottom: 12px; color: #fff; }
+    .hero-text p { color: #cbd5e1; font-size: 1.05rem; margin-bottom: 20px; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(14, 165, 233, 0.18);
+      color: var(--accent);
+      border: 1px solid rgba(14, 165, 233, 0.4);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* البحث والأقسام */
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      min-width: 260px;
+      flex: 1;
+      max-width: 420px;
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .cat-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 15px;
+      border-radius: 99px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--accent);
+      color: #07101d;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* شبكة المنتجات */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-img {
+      height: 170px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--accent);
+      position: relative;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-cat {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(11, 17, 32, 0.85);
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .card-desc { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; flex: 1; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .price { font-size: 1.2rem; font-weight: 800; color: var(--success); }
+
+    /* سلة المشتريات */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 90;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .drawer {
+      background: var(--surface);
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+
+    .cart-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    /* لوحة المدير */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .panel h2 { font-size: 1.25rem; margin-bottom: 16px; color: var(--accent); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: right;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th { color: var(--muted); font-weight: 600; }
+
+    .login-box {
+      max-width: 400px;
+      margin: 60px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 10px;
+      z-index: 200;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" id="storeBrand"><span>●</span> OMAR GASER</div>
+      <div class="nav-actions">
+        <button class="btn" id="btnClientView" onclick="showView('client')">صفحة العميل</button>
+        <button class="btn" id="btnAdminView" onclick="showView('admin')">لوحة المدير</button>
+        <button class="btn btn-primary" onclick="toggleCart(true)">
+          السلة <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- صفحة العميل -->
+  <main id="clientView" class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <span class="hero-tag" id="bannerTag">أنظمة مراقبة وحماية متكاملة</span>
+        <h1 id="bannerTitle">OMAR GASER لكاميرات المراقبة</h1>
+        <p id="bannerDesc">نوفر أحدث كاميرات المراقبة IP وAnalog وأجهزة التسجيل NVR/DVR ومستلزمات الشبكات بأعلى جودة وضمان.</p>
+        <button class="btn btn-primary" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">
+          تصفح المنتجات الآن
+        </button>
+      </div>
+      <div style="font-size: 5rem;">📷</div>
+    </section>
+
+    <section id="productsSection">
+      <div class="toolbar">
+        <h2>المنتجات والأصناف</h2>
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن كاميرا، جهاز تسجيل، سويتش..." oninput="renderProducts()" />
+      </div>
+
+      <div class="categories" id="categoryTabs"></div>
+      <div class="grid" id="productsGrid"></div>
+    </section>
+  </main>
+
+  <!-- صفحة تسجيل دخول المدير -->
+  <section id="adminLoginView" class="container hidden">
+    <div class="login-box">
+      <h2 style="margin-bottom: 10px; color: var(--accent);">تسجيل دخول المدير</h2>
+      <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 18px;">أدخل اسم المستخدم وكلمة المرور للوصول إلى لوحة التحكم الكاملة.</p>
+      <div class="field" style="margin-bottom: 12px;">
+        <label>اسم المستخدم</label>
+        <input type="text" id="loginUser" placeholder="admin" />
+      </div>
+      <div class="field" style="margin-bottom: 18px;">
+        <label>كلمة المرور</label>
+        <input type="password" id="loginPass" placeholder="••••••" />
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" onclick="adminLogin()">دخول</button>
+      <p style="color: var(--muted); font-size: 0.8rem; margin-top: 12px; text-align: center;">
+        البيانات الافتراضية: admin / 123456
+      </p>
+    </div>
+  </section>
+
+  <!-- لوحة تحكم المدير -->
+  <section id="adminView" class="container hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+      <h1>لوحة تحكم المدير</h1>
+      <button class="btn btn-danger" onclick="adminLogout()">تسجيل خروج</button>
+    </div>
+
+    <!-- إعدادات المتجر والبنر -->
+    <div class="panel">
+      <h2>تعديل البنر وإعدادات الشركة</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>اسم الشركة</label>
+          <input type="text" id="setBrand" />
+        </div>
+        <div class="field">
+          <label>العملة</label>
+          <input type="text" id="setCurrency" placeholder="$" />
+        </div>
+        <div class="field">
+          <label>عنوان البنر الرئيسي</label>
+          <input type="text" id="setBannerTitle" />
+        </div>
+        <div class="field">
+          <label>الوسم الصغير أعلى البنر</label>
+          <input type="text" id="setBannerTag" />
+        </div>
+      </div>
+      <div class="field" style="margin-bottom: 14px;">
+        <label>وصف البنر</label>
+        <textarea id="setBannerDesc" rows="2"></textarea>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>اسم مستخدم المدير</label>
+          <input type="text" id="setAdminUser" />
+        </div>
+        <div class="field">
+          <label>كلمة مرور المدير الجديدة</label>
+          <input type="password" id="setAdminPass" />
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="saveSettings()">حفظ الإعدادات</button>
+    </div>
+
+    <!-- إدارة الأقسام -->
+    <div class="panel">
+      <h2>إدارة الأقسام والأصناف</h2>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+        <input type="text" id="newCatInput" class="search-input" placeholder="اسم قسم جديد (مثال: كاميرات PTZ)" />
+        <button class="btn btn-success" onclick="addCategory()">إضافة قسم</button>
+      </div>
+      <div id="adminCatsList" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+    </div>
+
+    <!-- إضافة / تعديل منتج -->
+    <div class="panel">
+      <h2 id="productFormTitle">إضافة منتج جديد</h2>
+      <input type="hidden" id="editProductId" />
+      <div class="form-grid">
+        <div class="field">
+          <label>اسم المنتج</label>
+          <input type="text" id="prodName" placeholder="مثال: كاميرا IP 4MP خارجية" />
+        </div>
+        <div class="field">
+          <label>القسم</label>
+          <select id="prodCat"></select>
+        </div>
+        <div class="field">
+          <label>السعر</label>
+          <input type="number" id="prodPrice" step="0.01" placeholder="45" />
+        </div>
+        <div class="field">
+          <label>رابط صورة (اختياري)</label>
+          <input type="url" id="prodImg" placeholder="https://..." />
+        </div>
+      </div>
+      <div class="field" style="margin-bottom: 14px;">
+        <label>وصف المنتج والمواصفات</label>
+        <textarea id="prodDesc" rows="2" placeholder="رؤية ليلية 30 متر، مقاومة للماء IP67، عدسة 2.8mm"></textarea>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-success" onclick="saveProduct()">حفظ المنتج</button>
+        <button class="btn" onclick="resetProductForm()">إلغاء التعديل</button>
+      </div>
+    </div>
+
+    <!-- جدول المنتجات -->
+    <div class="panel" style="overflow-x:auto;">
+      <h2>قائمة المنتجات الحالية</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>الاسم</th>
+            <th>القسم</th>
+            <th>السعر</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="adminProductsTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- سلة المشتريات -->
+  <div id="cartOverlay" class="overlay hidden" onclick="if(event.target===this) toggleCart(false)">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>سلة المشتريات</h3>
+        <button class="btn" onclick="toggleCart(false)">إغلاق</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="drawer-footer">
+        <div class="total-row">
+          <span>الإجمالي:</span>
+          <span id="cartTotal">$0</span>
+        </div>
+        <button class="btn btn-success" style="width:100%;" onclick="checkout()">إتمام الطلب</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer>
+    &copy; <span id="year"></span> <span id="footerBrand">OMAR GASER</span> — جميع الحقوق محفوظة.
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "omar_gaser_cctv_store_v1";
+
+    const defaultData = {
+      settings: {
+        brand: "OMAR GASER",
+        currency: "$",
+        bannerTag: "أنظمة مراقبة وحماية متكاملة",
+        bannerTitle: "OMAR GASER لكاميرات المراقبة",
+        bannerDesc: "نوفر أحدث كاميرات المراقبة IP وAnalog وأجهزة التسجيل NVR/DVR ومستلزمات الشبكات بأعلى جودة وضمان.",
+        adminUser: "admin",
+        adminPass: "123456"
+      },
+      categories: ["كاميرات IP", "كاميرات Analog", "أجهزة NVR/DVR", "سويتشات PoE", "إكسسوارات وكابلات"],
+      products: [
+        { id: 1, name: "كاميرا IP 4MP خارجية", category: "كاميرات IP", price: 38, img: "", desc: "رؤية ليلية 30 متر، عدسة 2.8mm، مقاومة للماء والغبار IP67." },
+        { id: 2, name: "كاميرا ColorVu 5MP", category: "كاميرات Analog", price: 24, img: "", desc: "تصوير ملون ليلاً بدقة عالية، مايك مدمج للصوت." },
+        { id: 3, name: "جهاز تسجيل NVR 8 قنوات", category: "أجهزة NVR/DVR", price: 75, img: "", desc: "يدعم دقة 4K وتقنية ضغط H.265+ ومنفذ هارد حتى 6TB." },
+        { id: 4, name: "سويتش PoE 8 منافذ", category: "سويتشات PoE", price: 42, img: "", desc: "8 منافذ PoE لتشغيل الكاميرات مباشرة مع منفذي Uplink." },
+        { id: 5, name: "كابل شبكة Cat6 (لفة 305م)", category: "إكسسوارات وكابلات", price: 65, img: "", desc: "مناسب لتمديدات كاميرات IP والشبكات لمسافات طويلة." }
+      ]
+    };
+
+    let state = loadState();
+    let cart = [];
+    let activeCategory = "الكل";
+    let isAdminLoggedIn = false;
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultData));
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function showView(view) {
+      document.getElementById("clientView").classList.add("hidden");
+      document.getElementById("adminLoginView").classList.add("hidden");
+      document.getElementById("adminView").classList.add("hidden");
+
+      if (view === "client") {
+        document.getElementById("clientView").classList.remove("hidden");
+        renderClient();
+      } else if (view === "admin") {
+        if (isAdminLoggedIn) {
+          document.getElementById("adminView").classList.remove("hidden");
+          renderAdmin();
+        } else {
+          document.getElementById("adminLoginView").classList.remove("hidden");
+        }
+      }
+    }
+
+    function adminLogin() {
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value;
+      if (u === state.settings.adminUser && p === state.settings.adminPass) {
+        isAdminLoggedIn = true;
+        document.getElementById("loginPass").value = "";
+        showView("admin");
+        toast("تم تسجيل دخول المدير بنجاح");
+      } else {
+        toast("اسم المستخدم أو كلمة المرور غير صحيحة");
+      }
+    }
+
+    function adminLogout() {
+      isAdminLoggedIn = false;
+      showView("client");
+      toast("تم تسجيل الخروج");
+    }
+
+    function renderClient() {
+      const s = state.settings;
+      document.title = `${s.brand} | كاميرات المراقبة`;
+      document.getElementById("storeBrand").innerHTML = `<span>●</span> ${s.brand}`;
+      document.getElementById("footerBrand").textContent = s.brand;
+      document.getElementById("bannerTag").textContent = s.bannerTag;
+      document.getElementById("bannerTitle").textContent = s.bannerTitle;
+      document.getElementById("bannerDesc").textContent = s.bannerDesc;
+
+      const tabs = document.getElementById("categoryTabs");
+      const allCats = ["الكل", ...state.categories];
+      tabs.innerHTML = allCats.map(c =>
+        `<button class="cat-btn ${activeCategory === c ? "active" : ""}" onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c}</button>`
+      ).join("");
+
+      renderProducts();
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderClient();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+      const cur = state.settings.currency;
+
+      const filtered = state.products.filter(p => {
+        const matchCat = activeCategory === "الكل" || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--muted);">لا توجد منتجات مطابقة حالياً.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div class="card-img">
+            ${p.img ? `<img src="${p.img}" alt="${p.name}" onerror="this.remove()" />` : "📹"}
+            <span class="card-cat">${p.category}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="card-desc">${p.desc}</div>
+            <div class="card-footer">
+              <div class="price">${cur}${Number(p.price).toFixed(2)}</div>
+              <button class="btn btn-primary" onclick="addToCart(${p.id})">+ للسلة</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // السلة
+    function addToCart(id) {
+      const prod = state.products.find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      updateCartUI();
+      toast(`تمت إضافة "${prod.name}" إلى السلة`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const cur = state.settings.currency;
+
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = `${cur}${total.toFixed(2)}`;
+
+      const list = document.getElementById("cartItems");
+      if (!cart.length) {
+        list.innerHTML = `<p style="color:var(--muted); text-align:center; margin-top:30px;">السلة فارغة حالياً.</p>`;
+        return;
+      }
+
+      list.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700; font-size:0.95rem;">${i.name}</div>
+            <div style="color:var(--success); font-size:0.85rem;">${cur}${(i.price * i.qty).toFixed(2)}</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${i.id}, -1)">-</button>
+            <span>${i.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartOverlay").classList.toggle("hidden", !open);
+      if (open) updateCartUI();
+    }
+
+    function checkout() {
+      if (!cart.length) return toast("السلة فارغة");
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      alert(`تم تأكيد طلبك بنجاح من ${state.settings.brand}\nالإجمالي: ${state.settings.currency}${total.toFixed(2)}`);
+      cart = [];
+      updateCartUI();
+      toggleCart(false);
+    }
+
+    // وظائف لوحة المدير
+    function renderAdmin() {
+      const s = state.settings;
+      document.getElementById("setBrand").value = s.brand;
+      document.getElementById("setCurrency").value = s.currency;
+      document.getElementById("setBannerTag").value = s.bannerTag;
+      document.getElementById("setBannerTitle").value = s.bannerTitle;
+      document.getElementById("setBannerDesc").value = s.bannerDesc;
+      document.getElementById("setAdminUser").value = s.adminUser;
+      document.getElementById("setAdminPass").value = s.adminPass;
+
+      document.getElementById("adminCatsList").innerHTML = state.categories.map((c, idx) => `
+        <span style="background:var(--surface-2); border:1px solid var(--border); padding:6px 12px; border-radius:99px; font-size:0.88rem; display:flex; align-items:center; gap:8px;">
+          ${c}
+          <button style="background:none; border:none; color:#fca5a5; cursor:pointer; font-weight:bold;" onclick="deleteCategory(${idx})">×</button>
+        </span>
+      `).join("");
+
+      document.getElementById("prodCat").innerHTML = state.categories.map(c =>
+        `<option value="${c}">${c}</option>`
+      ).join("");
+
+      document.getElementById("adminProductsTable").innerHTML = state.products.map(p => `
+        <tr>
+          <td>${p.name}</td>
+          <td>${p.category}</td>
+          <td>${s.currency}${Number(p.price).toFixed(2)}</td>
+          <td style="display:flex; gap:6px;">
+            <button class="btn" onclick="editProduct(${p.id})">تعديل</button>
+            <button class="btn btn-danger" onclick="deleteProduct(${p.id})">حذف</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function saveSettings() {
+      state.settings.brand = document.getElementById("setBrand").value.trim() || "OMAR GASER";
+      state.settings.currency = document.getElementById("setCurrency").value.trim() || "$";
+      state.settings.bannerTag = document.getElementById("setBannerTag").value.trim();
+      state.settings.bannerTitle = document.getElementById("setBannerTitle").value.trim();
+      state.settings.bannerDesc = document.getElementById("setBannerDesc").value.trim();
+      state.settings.adminUser = document.getElementById("setAdminUser").value.trim() || "admin";
+      state.settings.adminPass = document.getElementById("setAdminPass").value || "123456";
+      saveState();
+      toast("تم حفظ إعدادات الشركة والبنر");
+    }
+
+    function addCategory() {
+      const val = document.getElementById("newCatInput").value.trim();
+      if (!val || state.categories.includes(val)) return;
+      state.categories.push(val);
+      document.getElementById("newCatInput").value = "";
+      saveState();
+      renderAdmin();
+      toast("تمت إضافة القسم");
+    }
+
+    function deleteCategory(idx) {
+      state.categories.splice(idx, 1);
+      saveState();
+      renderAdmin();
+      toast("تم حذف القسم");
+    }
+
+    function saveProduct() {
+      const editId = document.getElementById("editProductId").value;
+      const name = document.getElementById("prodName").value.trim();
+      const category = document.getElementById("prodCat").value;
+      const price = parseFloat(document.getElementById("prodPrice").value);
+      const img = document.getElementById("prodImg").value.trim();
+      const desc = document.getElementById("prodDesc").value.trim();
+
+      if (!name || isNaN(price)) return toast("أدخل اسم المنتج وسعره بشكل صحيح");
+
+      if (editId) {
+        const idx = state.products.findIndex(p => p.id == editId);
+        if (idx > -1) state.products[idx] = { id: Number(editId), name, category, price, img, desc };
+        toast("تم تعديل المنتج");
+      } else {
+        const id = Date.now();
+        state.products.unshift({ id, name, category, price, img, desc });
+        toast("تمت إضافة المنتج الجديد");
+      }
+
+      saveState();
+      resetProductForm();
+      renderAdmin();
+    }
+
+    function editProduct(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("editProductId").value = p.id;
+      document.getElementById("prodName").value = p.name;
+      document.getElementById("prodCat").value = p.category;
+      document.getElementById("prodPrice").value = p.price;
+      document.getElementById("prodImg").value = p.img || "";
+      document.getElementById("prodDesc").value = p.desc;
+      document.getElementById("productFormTitle").textContent = "تعديل المنتج: " + p.name;
+      window.scrollTo({ top: document.getElementById("productFormTitle").offsetTop - 80, behavior: "smooth" });
+    }
+
+    function resetProductForm() {
+      document.getElementById("editProductId").value = "";
+      document.getElementById("prodName").value = "";
+      document.getElementById("prodPrice").value = "";
+      document.getElementById("prodImg").value = "";
+      document.getElementById("prodDesc").value = "";
+      document.getElementById("productFormTitle").textContent = "إضافة منتج جديد";
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("هل تريد حذف هذا المنتج؟")) return;
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      renderAdmin();
+      toast("تم حذف المنتج");
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderClient();
+    updateCartUI();
+  </script>
+</body>
+</html>
